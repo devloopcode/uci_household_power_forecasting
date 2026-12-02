@@ -1,0 +1,12 @@
+# Data (too big for git; re-download with the code)
+data/
+# Trained models (keep metadata.json, ignore large binaries)
+models/*.joblib
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+*.egg-info/

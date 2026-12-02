@@ -1,0 +1,16 @@
+# Python 3.13.7 - versions pinned from the installed environment (Step 0)
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+pyarrow==26.0.1
+streamlit==1.68.0
+pytest==9.2.0
+joblib==1.6.0
+holidays==0.110
+ucimlrepo==0.0.7
+# PyTorch only for optional Step 10 (not installed yet)

@@ -25,3 +25,12 @@ missing (likely the meter was off), not single sensors.
 **Q: How do you know there were no gaps in the time series?**
 A: From first to last timestamp there should be 2,075,259 minutes. There were exactly 2,075,259 rows,
 all unique, sorted, each 1 minute apart, so every missing minute is an explicit NaN row.
+
+## Step 2 - Clean
+**Q: Did you remove outliers or bad rows?**
+A: No. I inspected first: no negative values, and two physics checks (sub-meters vs total, active vs apparent
+power) only failed by amounts explained by rounding, at most 2.4 Wh and about 22 W. So I kept all 2,075,259 rows.
+
+**Q: Why didn't you fill the missing values during cleaning?**
+A: 94.9% of missing minutes came from six multi-day outages. Filling them at minute level would invent several
+days of consumption. I preferred to decide at the day level, with a coverage measure, what to do with incomplete days.

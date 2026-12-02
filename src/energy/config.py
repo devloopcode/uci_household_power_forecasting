@@ -14,10 +14,16 @@ FIGURES_DIR = ROOT / "figures"
 REPORTS_DIR = ROOT / "reports"
 
 RAW_FILE = DATA_RAW / "household_power_consumption.txt"
+INTERIM_FILE = DATA_INTERIM / "minute_clean.parquet"
 
 # Dataset constants
 UCI_DATASET_ID = 235
 MINUTES_PER_DAY = 1440
+MEASUREMENT_COLS = [
+    "Global_active_power", "Global_reactive_power", "Voltage", "Global_intensity",
+    "Sub_metering_1", "Sub_metering_2", "Sub_metering_3",
+]
+SUBMETER_COLS = ["Sub_metering_1", "Sub_metering_2", "Sub_metering_3"]
 
 # Reproducibility: use this seed everywhere randomness appears
 RANDOM_SEED = 42

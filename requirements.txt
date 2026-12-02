@@ -13,4 +13,5 @@ pytest==9.2.0
 joblib==1.6.0
 holidays==0.110
 ucimlrepo==0.0.7
-# PyTorch only for optional Step 10 (not installed yet)
+# PyTorch: only for the optional Step 10 notebook
+torch==2.15.0

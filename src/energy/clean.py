@@ -134,3 +134,65 @@ def save_interim(df: pd.DataFrame, path=config.INTERIM_FILE):
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path)
     return path
+
+
+# ---------------------------------------------------------------- Step 3: duplicates
+def drop_true_duplicates(df: pd.DataFrame) -> pd.DataFrame:
+    """Remove rows that repeat BOTH the timestamp and every value (true duplicates).
+
+    Rows with the same timestamp but different values are NOT removed here: they would need a
+    decision (which reading is right?). We report them separately.
+    """
+    key = df.reset_index()
+    is_true_dup = key.duplicated().to_numpy()
+    return df[~is_true_dup]
+
+
+def timestamp_conflicts(df: pd.DataFrame) -> int:
+    """Number of rows whose timestamp already appeared (with any values)."""
+    return int(df.index.duplicated().sum())
+
+
+def measurement_duplicates(df: pd.DataFrame, cols=config.MEASUREMENT_COLS) -> dict:
+    """Duplicates on the measurement columns only (timestamp ignored).
+
+    Split into all-missing rows (identical NaN rows from outages) and real readings.
+    """
+    measured = df[cols].dropna(how="all")
+    return {
+        "all_missing_rows": int(df[cols].isna().all(axis=1).sum()),
+        "measured_rows": len(measured),
+        "measured_rows_repeating_earlier_reading": int(measured.duplicated().sum()),
+        "distinct_measured_readings": int((~measured.duplicated()).sum()),
+    }
+
+
+def most_common_readings(df: pd.DataFrame, n: int = 5, cols=config.MEASUREMENT_COLS) -> pd.DataFrame:
+    """The n most frequent identical readings (all 7 values), with how often they occur."""
+    measured = df[cols].dropna(how="all")
+    return measured.value_counts().head(n).rename("times_seen").reset_index()
+
+
+def frozen_runs(df: pd.DataFrame, min_minutes: int = config.FROZEN_MIN_MINUTES,
+                cols=config.MEASUREMENT_COLS) -> pd.DataFrame:
+    """Runs of consecutive minutes where all 7 values are exactly identical (a stuck meter).
+
+    Voltage is recorded to 0.01 V and normally changes every minute, so long identical runs are not real.
+    Returns start, end, minutes for runs of at least `min_minutes`.
+    """
+    x = df[cols]
+    same_as_prev = x.notna().all(axis=1) & (x == x.shift()).all(axis=1)
+    run_id = (~same_as_prev).cumsum()
+    g = x.index.to_series().groupby(run_id)
+    runs = pd.DataFrame({"start": g.min(), "end": g.max(), "minutes": g.size()})
+    runs = runs[x.notna().all(axis=1).groupby(run_id).first()]  # ignore all-NaN runs (outages)
+    runs = runs[runs["minutes"] >= min_minutes]
+    return runs.sort_values("minutes", ascending=False).reset_index(drop=True)
+
+
+def mask_runs(df: pd.DataFrame, runs: pd.DataFrame, cols=config.MEASUREMENT_COLS) -> pd.DataFrame:
+    """Set the measurement columns to NaN inside each run (rows are kept)."""
+    out = df.copy()
+    for r in runs.itertuples():
+        out.loc[r.start:r.end, cols] = float("nan")
+    return out

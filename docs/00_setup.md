@@ -36,15 +36,21 @@ python -m ipykernel install --user --name energy-forecast --display-name "energy
 
 ### Run things
 ```bash
-jupyter lab                                                          # open notebooks
+python -m energy.make_dataset                                        # rebuild all data files from raw (Steps 1-6)
+jupyter lab                                                          # open notebooks 01 ... 10
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_load_inspect.ipynb
-pytest                                                               # run tests (from Step 4)
-streamlit run app/streamlit_app.py                                   # demo (Step 9)
+pytest                                                               # 10 tests (split + feature leakage)
+streamlit run app/streamlit_app.py                                   # demo (Step 9; needs models/model.joblib from notebook 08)
 ```
+> **Use the project's Python.** If Anaconda is installed, a plain `streamlit` / `jupyter` / `pytest` may run Anaconda's copy,
+> which doesn't have this project's packages (`ModuleNotFoundError: No module named 'energy'`). Run `source .venv/bin/activate` first
+> (check with `which streamlit`: it should end in `.venv/bin/streamlit`), or call it directly: `.venv/bin/streamlit run app/streamlit_app.py`.
+
+`torch==2.15.0` is in `requirements.txt` only for the optional Step 10 notebook.
 
 ### Data
 The raw file goes in `data/raw/household_power_consumption.txt`. It is already present.
-Step 1 adds code to download it automatically if missing.
+`energy.data.download_raw()` downloads it from the official UCI zip if it is missing.
 
 ## Results (real output)
 ```

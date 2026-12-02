@@ -1,0 +1,67 @@
+{
+  "model_name": "Ridge",
+  "params": {
+    "alpha": 100.0
+  },
+  "target": "target_kWh",
+  "target_definition": "total household energy (kWh) of the day after the forecast day",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_7",
+    "lag_14",
+    "roll_mean_7",
+    "roll_std_7",
+    "roll_mean_28",
+    "roll_std_28",
+    "sub1_lag_1",
+    "sub2_lag_1",
+    "sub3_lag_1",
+    "other_lag_1",
+    "coverage_today",
+    "target_dow",
+    "target_month",
+    "target_is_weekend",
+    "target_is_holiday"
+  ],
+  "train_end": "2009-12-31",
+  "test_start": "2010-01-01",
+  "coverage_rule": "days with coverage >= 80% rescaled to 1440 min; below -> NaN",
+  "frozen_run_rule": "identical consecutive readings >= 10 min masked as missing",
+  "random_seed": 42,
+  "train_rows": 1102,
+  "test_rows": 315,
+  "versions": {
+    "python": "3.13.7",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "metrics": {
+    "cv": {
+      "cv_mae_mean": 4.9161,
+      "cv_mae_std": 0.5639,
+      "cv_rmse_mean": 6.4053,
+      "cv_r2_mean": 0.4979,
+      "best_params": {
+        "alpha": 100.0
+      }
+    },
+    "train": {
+      "mae": 5.140813269108968,
+      "rmse": 6.9211880870729905,
+      "r2": 0.5602353881417623
+    },
+    "test": {
+      "mae": 4.346550594091463,
+      "rmse": 5.867952173643483,
+      "r2": 0.47379114534974553
+    },
+    "test_persistence": {
+      "mae": 5.125394556329113,
+      "rmse": 7.060598874531539,
+      "r2": 0.23815240821643258
+    }
+  }
+}

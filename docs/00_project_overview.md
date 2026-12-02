@@ -15,7 +15,7 @@ Why it matters: utilities and smart-home systems plan supply, batteries and tari
   `Sub_metering_1` (kitchen, Wh), `Sub_metering_2` (laundry, Wh),
   `Sub_metering_3` (water heater + air conditioner, Wh).
 - Some values are missing (UCI says about 1.25% of rows), written as `?` or as empty fields.
-- Our local copy: `data/raw/household_power_consumption.txt` (127 MB). Never modified.
+- Our local copy: `data/raw/household_power_consumption.txt` (133.0 MB). Never modified.
 
 ## The target
 - Daily energy (kWh) = sum over the day of `Global_active_power` (kW) / 60.

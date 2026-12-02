@@ -10,7 +10,7 @@ a `.gitignore`, and the rules file `CLAUDE.md`.
   without venvs only one can be installed.
 - **Pinned versions** (`pandas==3.1.2`, not just `pandas`): anyone re-installing gets the same
   results. Without pins, a new version might change a default and silently change your scores.
-- **`.gitignore`**: keeps the 127 MB data file, the venv and caches out of the repo.
+- **`.gitignore`**: keeps the 133.0 MB data file, the venv and caches out of the repo.
 - **Logic in `src/energy/`, notebooks only display**: the code can be imported, reused by the app,
   and tested with pytest.
 
